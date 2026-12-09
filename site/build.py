@@ -462,7 +462,7 @@ def topbar_html(section_label: str) -> str:
       <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
       <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
     </button>
-    <a class="icon-btn" href="{REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Open the private GitHub repository">
+    <a class="icon-btn" href="{REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Open the GitHub repository">
       <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
     </a>
   </div>
@@ -1504,6 +1504,20 @@ def write_search_data() -> None:
     (DIST / "assets/js/search-index.js").write_text(js, encoding="utf-8")
 
 
+def write_sitemap(pages: dict[str, str]) -> None:
+    urls = []
+    for slug in sorted(pages.keys()):
+        loc = BASE_URL if slug == "index" else BASE_URL + f"{slug}.html"
+        urls.append(f"  <url><loc>{esc(loc)}</loc></url>")
+    xml = (
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    (DIST / "sitemap.xml").write_text(xml, encoding="utf-8")
+
+
 def stage_assets() -> None:
     assets = DIST / "assets"
     if assets.exists():
@@ -1512,7 +1526,10 @@ def stage_assets() -> None:
     files = DIST / "files"
     files.mkdir(parents=True, exist_ok=True)
     shutil.copy2(JOURNEY / "labs/lab01_probe.py", files / "lab01_probe.py")
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: " + BASE_URL + "sitemap.xml\n",
+        encoding="utf-8",
+    )
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     (DIST / "404.html").write_text(build_404(), encoding="utf-8")
 
@@ -1556,6 +1573,7 @@ def main() -> None:
     stage_assets()
     write_progress_data()
     write_search_data()
+    write_sitemap(pages)
 
     total_bytes = sum(path.stat().st_size for path in DIST.rglob("*") if path.is_file())
     print(f"Built {len(pages)} pages + 404 in {DIST.relative_to(ROOT)}")
