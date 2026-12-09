@@ -1,8 +1,8 @@
 {
   "name": "Cyber Journey",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "postCreateCommand": "python -m pip install -r site/requirements.txt && python site/build.py",
-  "postStartCommand": "bash -c 'pkill -f \"http.server 8000\" || true; nohup python -m http.server 8000 --directory site/dist >/tmp/cyber-journey.log 2>&1 &'",
+  "postCreateCommand": "python -m pip install -r site/requirements.txt",
+  "postStartCommand": "bash -c 'set -e; python site/build.py; nohup python -m http.server 8000 --directory site/dist >/tmp/cyber-journey.log 2>&1 &'",
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {

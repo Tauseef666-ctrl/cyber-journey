@@ -85,7 +85,8 @@ Both options keep the repository and the site private:
    # http://127.0.0.1:8899/
    ```
 
-2. **GitHub Codespaces** — open the repository in a Codespace. The included
+2. **GitHub Codespaces** — open the repository in a Codespace:
+   <https://codespaces.new/Tauseef666-ctrl/cyber-journey>. The included
    `.devcontainer/devcontainer.json` installs the build dependency, builds the site,
    and serves it on forwarded port `8000` with **private** visibility. The preview URL
    is stable for the life of the Codespace.
