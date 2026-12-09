@@ -1,0 +1,55 @@
+<header class="page-head">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Mission Control</a><span>/</span><span>Track</span><span>/</span><span aria-current="page">Progress</span>
+  </nav>
+  <h1>Progress tracker</h1>
+  <p class="page-lede">A day is done when you can do the thing and explain why it works. Tick honestly. Progress is stored only in this browser — no account, no server.</p>
+  <div class="page-meta"><span class="meta-chip">90 core days</span><span class="meta-chip">5 career days</span><span class="meta-chip">10 capstone milestones</span></div>
+</header>
+
+<section class="tracker-summary" aria-labelledby="tracker-summary-title">
+  <div class="tracker-summary__main">
+    <h2 id="tracker-summary-title" class="label">Course days</h2>
+    <p class="tracker-big"><span id="tracker-count">0</span><span class="tracker-big__of"> / 90</span></p>
+    <div class="meter meter--light"><span id="tracker-bar"></span></div>
+    <p class="tracker-summary__hint" id="tracker-status" role="status" aria-live="polite">No days logged yet. Start with Day 01.</p>
+  </div>
+  <div class="tracker-summary__side">
+    <div class="tracker-stat"><span class="label">Career</span><strong id="career-count">0 / 5</strong></div>
+    <div class="tracker-stat"><span class="label">Capstone</span><strong id="capstone-count">0 / 10</strong></div>
+    <div class="tracker-actions">
+      <button class="btn btn--small btn--outline-light" id="export-progress" type="button">Export</button>
+      <label class="btn btn--small btn--outline-light" for="import-progress">Import<input id="import-progress" type="file" accept="application/json" hidden></label>
+      <button class="btn btn--small btn--danger-light" id="reset-progress" type="button">Reset</button>
+    </div>
+  </div>
+</section>
+
+<div class="tracker-note">
+  <svg class="icon" aria-hidden="true"><use href="#i-signal"/></svg>
+  <p>Import and export use a small JSON file. Export before switching browsers or clearing site data.</p>
+</div>
+
+@@PROGRESS_SECTIONS@@
+
+<section class="capstone-checks" aria-labelledby="capstone-checks-title">
+  <div class="check-phase__head">
+    <h2 id="capstone-checks-title">Capstone milestones</h2>
+    <span class="check-phase__count" data-capstone-count>0 / 10</span>
+  </div>
+  <p class="check-phase__intro">The build is not a final-week panic. Each milestone lands as a small, working artifact. See <a href="capstone.html">the build brief</a>.</p>
+  <div class="meter"><span id="capstone-bar"></span></div>
+  <div class="checklist checklist--capstone">
+    @@CAPSTONE_ITEMS@@
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="section__head">
+    <div>
+      <h2>Log the day in your own words</h2>
+      <p>The tracker stores checkmarks, not understanding. After each session, write five lines in <code>journey/PROGRESS.md</code>: what you did, what you learned, what is still fuzzy, and where the artifact lives.</p>
+    </div>
+    <a class="text-link" href="https://github.com/Tauseef666-ctrl/cyber-journey/blob/main/journey/PROGRESS.md" target="_blank" rel="noopener noreferrer">Open the source log <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+  </div>
+</section>

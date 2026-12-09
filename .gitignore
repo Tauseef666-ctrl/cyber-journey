@@ -1,0 +1,16 @@
+# Generated site output — built by `python site/build.py`
+site/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local progress notes and lab artifacts (keep private machine data out of git)
+journey/labs/lab01-notes.md
+data/raw/
+
+# OS / editor noise
+.DS_Store
+*.swp
