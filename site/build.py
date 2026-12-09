@@ -477,8 +477,8 @@ def footer_html() -> str:
   <div class="footer__grid">
     <div class="footer__brand">
       <span class="label">Cyber Journey</span>
-      <p>A personal field manual built on the <a href="{UPSTREAM_URL}" target="_blank" rel="noopener noreferrer">90DaysOfCyberSecurity</a> roadmap.</p>
-      <p class="footer__fine">Private source repository · site generated from Markdown · {BUILD_MONTH}</p>
+      <p>A 90-day cybersecurity field manual built on the <a href="{UPSTREAM_URL}" target="_blank" rel="noopener noreferrer">90DaysOfCyberSecurity</a> roadmap.</p>
+      <p class="footer__fine">Open source learning project · site generated from Markdown · {BUILD_MONTH}</p>
     </div>
     <div class="footer__links">
       <span class="label">Manual</span>
@@ -497,7 +497,7 @@ def footer_html() -> str:
   </div>
   <div class="footer__bottom">
     <p>Study ethically. Only test systems you own or have written permission to test.</p>
-    <p>Roadmap content MIT © farhanashrafdev · site © {year} Tauseef Khan</p>
+    <p>Roadmap content MIT © farhanashrafdev · Cyber Journey site and original materials © {year}</p>
   </div>
 </footer>
 """
@@ -745,7 +745,7 @@ def build_home() -> str:
     )
     return page_shell(
         title="A 90-day cybersecurity field manual",
-        description="A personal field manual for networking, Linux, Python, traffic analysis, and the MiniSOC capstone.",
+        description="A 90-day cybersecurity field manual for networking, Linux, Python, traffic analysis, and the MiniSOC capstone.",
         body=body,
         slug="index",
         section_label="Mission Control",

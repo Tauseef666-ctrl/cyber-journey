@@ -29,7 +29,7 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=GitHub Pages is not enabled::This private repository needs GitHub Pro, Team, or Enterprise for Pages. See site/README.md for the private preview options. Skipping deployment."
+            echo "::notice title=GitHub Pages is not enabled::Enable Pages for this repository (Settings > Pages, source: GitHub Actions) to deploy site/dist."
           fi
 
   build:

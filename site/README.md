@@ -7,17 +7,17 @@ self-contained site in `site/dist/`.
 ## Build locally
 
 ```bash
-python3 -m venv /tmp/opencode/cybersite-venv
-/tmp/opencode/cybersite-venv/bin/pip install -r site/requirements.txt
-/tmp/opencode/cybersite-venv/bin/python site/build.py
+./serve.sh
+# open http://127.0.0.1:8899/
 ```
 
-Preview:
+Or build manually:
 
 ```bash
-cd site/dist
-python3 -m http.server 8899
-# open http://127.0.0.1:8899/
+python3 -m venv .venv
+.venv/bin/pip install -r site/requirements.txt
+.venv/bin/python site/build.py
+python3 -m http.server 8899 --directory site/dist
 ```
 
 The build needs only Python 3 and the `markdown` package. No Node, no build framework,
@@ -53,16 +53,9 @@ because it is keyed by stable day and milestone IDs (`day-01`, `capstone-m0`).
 ## Deploy
 
 `.github/workflows/pages.yml` builds the site on every push to `main` and deploys
-`site/dist/` to GitHub Pages. The repository is intended to remain **private**; the
-site is marked `noindex, nofollow`.
+`site/dist/` to GitHub Pages.
 
-**Plan requirement.** GitHub Pages for a private repository requires GitHub Pro,
-Team, or Enterprise. On the Free plan, enabling Pages returns HTTP 422:
-`Your current plan does not support GitHub Pages for this repository.` The workflow
-checks whether Pages is enabled first and skips the build/deploy with a notice instead
-of failing.
-
-To enable Pages after upgrading:
+To enable Pages:
 
 ```bash
 gh api -X POST repos/Tauseef666-ctrl/cyber-journey/pages -f build_type=workflow
@@ -74,28 +67,8 @@ The canonical URL is set by `SITE_BASE_URL` in the build (defaults to
 `https://tauseef666-ctrl.github.io/cyber-journey/`). Override it if the Pages URL
 changes.
 
-## Private preview options
-
-Both options keep the repository and the site private:
-
-1. **Local preview** — build and serve on your machine:
-
-   ```bash
-   ./serve.sh
-   # http://127.0.0.1:8899/
-   ```
-
-2. **GitHub Codespaces** — open the repository in a Codespace:
-   <https://codespaces.new/Tauseef666-ctrl/cyber-journey>. The included
-   `.devcontainer/devcontainer.json` installs the build dependency, builds the site,
-   and serves it on forwarded port `8000` with **private** visibility. The preview URL
-   is stable for the life of the Codespace.
-
-A public Pages site is also possible, but that would make the learning material
-public; it is not the default.
-
 ## Attribution
 
 The roadmap content is MIT licensed, © 2023 farhanashrafdev, and is reused here with
-attribution. The `journey/` course layer, the MiniSOC brief and the site are a personal
-study build on top of it. See `License.md` at the repository root.
+attribution. The Cyber Journey course structure, lessons/labs, and site are original
+materials in this repository. See `License.md` at the repository root.
