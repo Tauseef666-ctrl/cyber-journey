@@ -56,17 +56,42 @@ because it is keyed by stable day and milestone IDs (`day-01`, `capstone-m0`).
 `site/dist/` to GitHub Pages. The repository is intended to remain **private**; the
 site is marked `noindex, nofollow`.
 
-To enable Pages once on the repository:
+**Plan requirement.** GitHub Pages for a private repository requires GitHub Pro,
+Team, or Enterprise. On the Free plan, enabling Pages returns HTTP 422:
+`Your current plan does not support GitHub Pages for this repository.` The workflow
+checks whether Pages is enabled first and skips the build/deploy with a notice instead
+of failing.
+
+To enable Pages after upgrading:
 
 ```bash
 gh api -X POST repos/Tauseef666-ctrl/cyber-journey/pages -f build_type=workflow
 ```
 
-Then push to `main` and watch the **Deploy site** workflow.
+Then push to `main` (or run **Deploy site** manually) and watch the workflow.
 
 The canonical URL is set by `SITE_BASE_URL` in the build (defaults to
 `https://tauseef666-ctrl.github.io/cyber-journey/`). Override it if the Pages URL
 changes.
+
+## Private preview options
+
+Both options keep the repository and the site private:
+
+1. **Local preview** — build and serve on your machine:
+
+   ```bash
+   ./serve.sh
+   # http://127.0.0.1:8899/
+   ```
+
+2. **GitHub Codespaces** — open the repository in a Codespace. The included
+   `.devcontainer/devcontainer.json` installs the build dependency, builds the site,
+   and serves it on forwarded port `8000` with **private** visibility. The preview URL
+   is stable for the life of the Codespace.
+
+A public Pages site is also possible, but that would make the learning material
+public; it is not the default.
 
 ## Attribution
 

@@ -15,7 +15,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: Check whether Pages is enabled
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages is not enabled::This private repository needs GitHub Pro, Team, or Enterprise for Pages. See site/README.md for the private preview options. Skipping deployment."
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.pages == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -41,7 +60,8 @@ jobs:
           path: site/dist
 
   deploy:
-    needs: build
+    needs: [check, build]
+    if: needs.check.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
