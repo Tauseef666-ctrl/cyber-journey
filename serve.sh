@@ -7,7 +7,10 @@ if [ ! -d .venv ]; then
   python3 -m venv .venv
 fi
 
-.venv/bin/python -m pip install -q --disable-pip-version-check -r site/requirements.txt
+if ! .venv/bin/python -c 'import markdown' >/dev/null 2>&1; then
+  .venv/bin/python -m pip install -q --disable-pip-version-check -r site/requirements.txt
+fi
+
 .venv/bin/python site/build.py
 
 echo
