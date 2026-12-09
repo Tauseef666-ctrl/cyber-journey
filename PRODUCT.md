@@ -32,14 +32,16 @@ field manual, not a public marketing site.
 - The first viewport answers "what is this, where do I start, how far along am I?"
 - A full lesson is comfortable at 65–75 characters per line and works at 390px.
 - Progress survives reloads and is visible on every page.
-- The site builds with one command and deploys via GitHub Actions.
+- The site builds and serves locally with one command (`./serve.sh`). The same build
+  is ready for GitHub Pages if the account plan supports private Pages.
 - No backend, account system, or third-party runtime dependency.
 
 ## Constraints and assumptions
 
 - Static HTML/CSS/JS; Python 3 build step with the `markdown` package.
-- Deployed to GitHub Pages from a **private** repository. The source repo stays
-  private; Pages visibility depends on the GitHub plan, so the site is marked
+- Hosted locally with `./serve.sh` at `http://127.0.0.1:8899/`; the source repository
+  stays private. A GitHub Pages workflow is included but skips deployment on the Free
+  plan, which does not support Pages for private repositories. The site is marked
   `noindex` and described as a personal study edition.
 - Content lives in `journey/`, `learn.md` and future lesson files. Adding a lesson
   means adding Markdown and rebuilding, not editing generated HTML.

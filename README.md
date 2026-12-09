@@ -5,6 +5,11 @@
 
 <a href="https://trendshift.io/repositories/1948" target="_blank"><img src="https://trendshift.io/api/badge/repositories/1948" alt="farhanashrafdev%2F90DaysOfCyberSecurity | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
+> **Personal study edition.** This repository adds a private learning site in
+> [`site/`](site/) and a structured 90-day course in [`journey/`](journey/). Preview
+> locally with [`./serve.sh`](serve.sh); the generated site is written to `site/dist/`.
+> The original roadmap follows below.
+
 ## 📚 Table of Contents
 
 - [Introduction](#-introduction)
