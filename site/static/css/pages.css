@@ -1267,3 +1267,10 @@
     gap: 1px;
   }
 }
+
+.manifest__hint{
+  margin:.65rem 0 0;
+  font-size:.72rem;
+  color:rgba(247,242,232,.62);
+  line-height:1.45;
+}

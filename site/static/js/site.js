@@ -217,6 +217,7 @@
     var done = coreDone();
     var label = $('#home-progress-label');
     var pct = $('#home-progress-pct');
+    var hint = $('#home-next-hint');
     if (label) label.textContent = done + ' of 90 core days logged';
     if (pct) pct.textContent = Math.round((done / 90) * 100) + '%';
     setMeter($('#home-progress-bar'), done, 90);
@@ -229,23 +230,53 @@
     var resume = $('#resume-link');
     var resumeLabel = $('#resume-label');
     if (!resume || !resumeLabel) return;
+
+    var lessonByModule = {
+      'module-01-networking': { href: 'lesson-01.html', label: 'Lesson 01 — How networks actually work' },
+      'module-02-security': { href: 'lesson-02.html', label: 'Lesson 02 — Security fundamentals' }
+    };
+
     var next = progressData.days.find(function (day) {
       return day.n <= 90 && !state.days.has(day.id);
     });
+
+    if (done === 0) {
+      resume.href = 'lesson-01.html';
+      resumeLabel.textContent = 'Start Lesson 01 — How networks actually work';
+      if (hint) hint.textContent = 'Best first move: read the lesson, then do Lab 01.';
+      return;
+    }
+
     if (next) {
-      resume.href = next.module ? next.module + '.html' : 'progress.html';
-      resumeLabel.textContent = 'Day ' + String(next.n).padStart(2, '0') + ' · ' + next.label;
-    } else {
-      var nextCap = progressData.capstone.find(function (item) {
-        return !state.capstone.has(item.id);
-      });
-      if (nextCap) {
-        resume.href = 'capstone.html';
-        resumeLabel.textContent = nextCap.mid + ' · ' + nextCap.label;
+      var mod = (progressData.modules || []).find(function (m) { return m.slug === next.module; });
+      var lesson = lessonByModule[next.module];
+      if (lesson && next.n === mod.start) {
+        resume.href = lesson.href;
+        resumeLabel.textContent = lesson.label;
+        if (hint) hint.textContent = 'Next up: Day ' + String(next.n).padStart(2, '0') + ' · ' + next.label;
+      } else if (lesson) {
+        resume.href = next.module + '.html';
+        resumeLabel.textContent = 'Day ' + String(next.n).padStart(2, '0') + ' · ' + next.label;
+        if (hint) hint.textContent = 'Resume Module ' + String(mod.n).padStart(2, '0') + (mod ? ' — ' + mod.title : '') + '. Lesson/lab available.';
       } else {
-        resume.href = 'module-10-career.html';
-        resumeLabel.textContent = 'Course complete · Open the career module';
+        resume.href = next.module ? (next.module + '.html') : 'progress.html';
+        resumeLabel.textContent = 'Day ' + String(next.n).padStart(2, '0') + ' · ' + next.label;
+        if (hint) hint.textContent = mod ? 'Resume Module ' + String(mod.n).padStart(2, '0') + ' — ' + mod.title + '.' : 'Pick up where you left off.';
       }
+      return;
+    }
+
+    var nextCap = progressData.capstone.find(function (item) {
+      return !state.capstone.has(item.id);
+    });
+    if (nextCap) {
+      resume.href = 'capstone.html';
+      resumeLabel.textContent = nextCap.mid + ' · ' + nextCap.label;
+      if (hint) hint.textContent = 'Core days complete. Finish the MiniSOC milestones.';
+    } else {
+      resume.href = 'module-10-career.html';
+      resumeLabel.textContent = 'Course complete · Open the career module';
+      if (hint) hint.textContent = 'Everything logged. Turn the work into a portfolio story.';
     }
   }
 

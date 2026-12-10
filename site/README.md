@@ -1,8 +1,7 @@
 # Cyber Journey site
 
-The static learning site for this repository. It reads the Markdown in `journey/`,
-the resource list in `learn.md`, and the roadmap in `README.md`, then generates a
-self-contained site in `site/dist/`.
+Static site for the Cyber Journey repository. It reads Markdown from `journey/`,
+`learn.md`, and the roadmap, then generates a self-contained site in `site/dist/`.
 
 ## Build locally
 
@@ -20,8 +19,7 @@ python3 -m venv .venv
 python3 -m http.server 8899 --directory site/dist
 ```
 
-The build needs only Python 3 and the `markdown` package. No Node, no build framework,
-no runtime services.
+Requires Python 3 and the `markdown` package. No Node, no framework, no runtime services.
 
 ## Structure
 
@@ -29,46 +27,34 @@ no runtime services.
 site/
 ├── build.py                 # one-pass static site generator
 ├── requirements.txt
-├── templates/               # page shells and hand-built layouts
+├── templates/               # page shells and layouts
 ├── static/
 │   ├── css/                 # tokens, chrome, reading surface, page blocks
 │   ├── js/site.js           # progress, search, theme, copy, mobile nav
-│   └── fonts/               # self-hosted Hanken Grotesk + Spline Sans Mono (OFL)
+│   └── fonts/               # self-hosted fonts (OFL)
 └── dist/                    # generated output (gitignored)
 ```
 
 ## Add or edit content
 
-The site is generated from the course files, not hand-written HTML:
+Content comes from Markdown, not hand-written HTML:
 
-- Edit `journey/SYLLABUS.md` to change module structure, days or artifacts.
-- Edit `journey/PROGRESS.md` to change the daily checklist or capstone milestones.
-- Edit `journey/lessons/` and `journey/labs/` for field notes and exercises.
-- Edit `journey/capstone/DESIGN.md` for the MiniSOC brief.
-- Edit `learn.md` for the resource list.
+- `journey/SYLLABUS.md` — module structure, days, artifacts.
+- `journey/PROGRESS.md` — daily checklist and capstone milestones.
+- `journey/lessons/` and `journey/labs/` — field notes and exercises.
+- `journey/notes/`, `journey/cheatsheets/`, `journey/glossary.md` — study tools.
+- `journey/capstone/DESIGN.md` — MiniSOC brief.
+- `learn.md` — resource list.
 
-Then rerun `python site/build.py`. The progress state in the browser survives rebuilds
-because it is keyed by stable day and milestone IDs (`day-01`, `capstone-m0`).
+Then rebuild: `python site/build.py`. Progress state in the browser survives rebuilds
+(stable IDs like `day-01`, `capstone-m0`).
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds the site on every push to `main` and deploys
-`site/dist/` to GitHub Pages.
-
-To enable Pages:
-
-```bash
-gh api -X POST repos/Tauseef666-ctrl/cyber-journey/pages -f build_type=workflow
-```
-
-Then push to `main` (or run **Deploy site** manually) and watch the workflow.
-
-The canonical URL is set by `SITE_BASE_URL` in the build (defaults to
-`https://tauseef666-ctrl.github.io/cyber-journey/`). Override it if the Pages URL
-changes.
+`.github/workflows/pages.yml` builds on every push to `main` and deploys `site/dist/`
+to GitHub Pages. The canonical URL is set by `SITE_BASE_URL` in `site/build.py`.
 
 ## Attribution
 
-The roadmap content is MIT licensed, © 2023 farhanashrafdev, and is reused here with
-attribution. The Cyber Journey course structure, lessons/labs, and site are original
-materials in this repository. See `License.md` at the repository root.
+Roadmap structure/resource inspiration: [90DaysOfCyberSecurity](https://github.com/farhanashrafdev/90DaysOfCyberSecurity)
+by farhanashrafdev (MIT). Cyber Journey content and site are original to this repo (MIT) — see `License.md`.

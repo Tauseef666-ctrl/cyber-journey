@@ -3,53 +3,69 @@
 [![Deploy site](https://github.com/Tauseef666-ctrl/cyber-journey/actions/workflows/pages.yml/badge.svg)](https://github.com/Tauseef666-ctrl/cyber-journey/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./License.md)
 
-**Cyber Journey** is a free, open 90-day cybersecurity learning field manual. It turns
-the classic 90DaysOfCyberSecurity roadmap into a structured study experience: a
-navigable website, daily lessons, hands-on labs, a progress tracker, and a MiniSOC
-capstone project.
+**Cyber Journey** is a 90-day cybersecurity field manual you can actually study from.
+It turns a clear roadmap into a working learning space: lessons, hands-on labs,
+cheatsheets, notes templates, a local progress tracker, and a MiniSOC capstone that
+gives the work a real output.
 
 **Live site:** https://tauseef666-ctrl.github.io/cyber-journey/
 
-> Built on the [90DaysOfCyberSecurity](https://github.com/farhanashrafdev/90DaysOfCyberSecurity)
-> roadmap by farhanashrafdev (MIT). Cyber Journey adds the course structure,
-> lessons/labs, and the learning site on top of that roadmap.
+## Why this exists
 
-## What you get
+Most cybersecurity roadmaps tell you *what* to learn. Cyber Journey is built to help you
+*do* the learning: read a focused lesson, run a safe lab on your own machine, capture
+evidence, and track what you finished.
 
-- **10 modules / 90 core days + 5 career days** — Networking, Security+, Linux,
-  Python, Traffic Analysis, Git, ELK, Cloud, Hacking/Review, and Career.
-- **Learning site** — generated from Markdown, with search, dark/light theme, and
-  mobile-friendly reading.
-- **Progress tracker** — tick off days locally in your browser, export/import your
-  progress.
-- **Hands-on labs** — commands you run on your own machine, with evidence to capture.
-- **MiniSOC capstone** — collect logs, normalize events, run detections, and write an
-  incident report.
-- **Curated resources** — the original roadmap resource list, organized for study.
+## What’s inside
+
+- **10 modules / 90 core days + 5 career days** — Networking, Security+, Linux, Python,
+  Traffic Analysis, Git, ELK, Cloud, Hacking/Review, and Career.
+- **Lessons + labs** — field notes that explain the concept, then labs you run on your
+  own system.
+- **Study tools** — daily log, weekly review, lab writeup templates, cheatsheets, and a
+  glossary.
+- **Progress tracker** — saved locally in your browser, with export/import/reset.
+- **MiniSOC capstone** — collect logs, normalize events, detect suspicious behavior, and
+  write an incident report.
+- **Static site** — built from Markdown with Python, deployed on GitHub Pages.
 
 ## Start here
 
 1. Open the live site: https://tauseef666-ctrl.github.io/cyber-journey/
 2. Read [Start Here](https://tauseef666-ctrl.github.io/cyber-journey/start-here.html).
-3. Follow [Module 01 — Networking](https://tauseef666-ctrl.github.io/cyber-journey/module-01-networking.html).
-4. Do [Lab 01 — Map your own network](https://tauseef666-ctrl/cyber-journey/lab-01.html).
-5. Log your progress on the [Progress](https://tauseef666-ctrl.github.io/cyber-journey/progress.html) page.
+3. Begin with [Module 01 — Networking](https://tauseef666-ctrl.github.io/cyber-journey/module-01-networking.html).
+4. Do [Lab 01 — Map your own network](https://tauseef666-ctrl.github.io/cyber-journey/lab-01.html).
+5. Track progress on the [Progress](https://tauseef666-ctrl.github.io/cyber-journey/progress.html) page.
+
+## Connected project: CyberSec Hub
+
+Want a bigger library beyond this 90-day path? **CyberSec Hub** is the companion
+learning hub with broader cybersecurity and developer learning material.
+
+- Website: https://cybersec-hub-website.netlify.app/
+- GitHub: https://github.com/Tauseef666-ctrl/cybersec-hub
+
+Use **Cyber Journey** for the structured day-by-day path. Use **CyberSec Hub** to go
+wider and keep learning.
 
 ## Repository layout
 
 ```text
 .
-├── README.md                 # you are here
+├── README.md                 # project overview
 ├── learn.md                  # curated learning resources
-├── journey/                  # the course (Markdown source of truth)
+├── journey/                  # course content (Markdown source of truth)
 │   ├── README.md             # how to use the journey
 │   ├── SYLLABUS.md           # 10-module syllabus
 │   ├── PROGRESS.md           # 90-day checklist + capstone milestones
 │   ├── lessons/              # field-note lessons
 │   ├── labs/                 # hands-on labs
+│   ├── notes/                # study note templates
+│   ├── cheatsheets/          # quick reference sheets
+│   ├── glossary.md           # key terms
 │   └── capstone/             # MiniSOC design brief
 ├── site/                     # static site generator
-│   ├── build.py              # builds site/dist from journey + roadmap
+│   ├── build.py              # builds site/dist from Markdown
 │   ├── templates/            # HTML templates
 │   ├── static/               # CSS/JS/fonts
 │   └── README.md             # site build/deploy notes
@@ -79,16 +95,22 @@ The site is generated from Markdown. To add or improve content:
 
 - Edit `journey/SYLLABUS.md` for module structure.
 - Add lessons in `journey/lessons/` and labs in `journey/labs/`.
+- Add or refine notes/cheatsheets/glossary in `journey/`.
 - Update `journey/PROGRESS.md` for checklist items.
 - Run `./serve.sh` and verify the result.
 
-Please keep labs safe and ethical: only test systems you own or have explicit written
-permission to test. Never commit real credentials, private keys, or personal data.
+## Safety
+
+Keep labs ethical and safe:
+
+- Only test systems you own or have explicit written permission to test.
+- Never commit real credentials, private keys, tokens, or personal data.
+- Prefer evidence, notes, and reproducible commands over screenshots of sensitive info.
 
 ## Credits & license
 
-- Roadmap and original resource list: [90DaysOfCyberSecurity](https://github.com/farhanashrafdev/90DaysOfCyberSecurity)
-  by farhanashrafdev and contributors (MIT).
-- Cyber Journey course structure, lessons/labs, and site: MIT — see [License.md](./License.md).
+- Roadmap structure and original resource inspiration: [90DaysOfCyberSecurity](https://github.com/farhanashrafdev/90DaysOfCyberSecurity)
+  by farhanashrafdev (MIT).
+- Cyber Journey course content, labs, study tools, and site: MIT — see [License.md](./License.md).
 
 Study the fundamentals. Build proof. Defend what you build.

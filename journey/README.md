@@ -1,11 +1,10 @@
 # Your Cybersecurity Journey
 
-> The upstream repo is the map. This folder is the trip.
+> A 90-day path is only useful if you can turn it into daily work.
 
-The cloned `90DaysOfCyberSecurity` repo is a **curriculum**, not a program. It links to
-videos, courses and labs. This folder turns that link list into a personal course:
-lessons in plain language, hands-on labs that run on **this** machine, quizzes, and one
-capstone project that combines every module.
+Cyber Journey is built to make the learning practical: clear lessons, safe hands-on
+labs you run on your own machine, notes you can keep, and one capstone project that
+connects the modules into real proof.
 
 ## How each lesson works
 

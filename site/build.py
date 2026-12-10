@@ -391,10 +391,12 @@ def sidebar_html(active: str) -> str:
     for module in MODULES:
         cls = " is-active" if active == module.slug else ""
         current = ' aria-current="page"' if active == module.slug else ""
+        ready = module.n in CONTENT_STATUS
+        dot = '<span class="nav-module__dot" aria-label="Lesson and lab ready" title="Lesson and lab ready"></span>' if ready else ''
         module_links.append(
             f'<a class="nav-module{cls}" href="{module.slug}.html"{current}>'
             f'<span class="nav-module__num">{module.n:02d}</span>'
-            f"<span>{esc(module.title)}</span></a>"
+            f"<span>{esc(module.title)}</span>{dot}</a>"
         )
     return f"""
 <aside class="sidebar" id="sidebar" aria-label="Course navigation">
@@ -721,6 +723,11 @@ def render_doc_page(
     )
 
 
+
+CONTENT_STATUS = {
+    1: {"lesson": "lesson-01.html", "lab": "lab-01.html", "label": "Lesson + Lab ready"},
+    2: {"lesson": "lesson-02.html", "lab": "lab-02.html", "label": "Lesson + Lab ready"},
+}
 def build_home() -> str:
     manifest_rows = []
     for i, module in enumerate(MODULES):
@@ -783,12 +790,18 @@ def build_home() -> str:
 def build_modules_index() -> str:
     rows = []
     for module in MODULES:
+        cs = CONTENT_STATUS.get(module.n)
+        content = (
+            '<span class="status-chip status-chip--ready">Lesson + lab ready</span>'
+            if cs else
+            '<span class="status-chip status-chip--queued">Field work queued</span>'
+        )
         rows.append(
             f'<a class="module-row" href="{module.slug}.html" data-module="{module.n}" '
             f'data-start="{module.start}" data-end="{module.end}">'
             f'<span class="module-row__num">{module.n:02d}</span>'
             f'<span class="module-row__body"><strong>{esc(module.title)}</strong>'
-            f'<small>{esc(module.question)}</small></span>'
+            f'<small>{esc(module.question)}</small>{content}</span>'
             f'<span class="module-row__days">{module.day_range}</span>'
             f'<span class="module-row__artifact">{esc(module.artifact)}</span>'
             f'<span class="module-row__status" data-module-status>Not started</span>'
@@ -980,23 +993,31 @@ def build_resources() -> str:
     )
     body_md += f"""
 
-## Original roadmap and translations
+## Go further with CyberSec Hub
 
-The upstream repository is the source of the 90-day structure, the resource list and
-the community translations. Start at the [original README]({UPSTREAM_URL}) if you want
-the unedited plan.
+Want a bigger library beyond this 90-day path? CyberSec Hub is the companion learning
+hub for cybersecurity and developer learning.
+
+- [CyberSec Hub website](https://cybersec-hub-website.netlify.app/)
+- [CyberSec Hub on GitHub](https://github.com/Tauseef666-ctrl/cybersec-hub)
+
+Use Cyber Journey for the structured day-by-day path. Use CyberSec Hub to explore more
+topics and keep building.
+
+## Roadmap foundation & translations
+
+Cyber Journey follows a 90-day roadmap structure inspired by the open-source
+90DaysOfCyberSecurity project. The original roadmap and community translations are
+credited below.
 
 {translation_links}
 
-## Credits and license
+## Credits & license
 
-The roadmap content is MIT licensed, © 2023 farhanashrafdev, and is reused here with
-attribution. The `journey/` course, the MiniSOC brief and this site are a personal
-study layer built on top of it.
-
-- [Upstream repository]({UPSTREAM_URL})
-- [Upstream license]({UPSTREAM_URL}/blob/main/License.md)
-- [Private study repository]({REPO_URL})
+- Roadmap structure and original resource inspiration: [90DaysOfCyberSecurity]({UPSTREAM_URL})
+  by farhanashrafdev (MIT). See the [upstream license]({UPSTREAM_URL}/blob/main/License.md).
+- Cyber Journey lessons, labs, study tools, capstone, and site: MIT — see the
+  [license](https://github.com/Tauseef666-ctrl/cyber-journey/blob/main/License.md).
 
 > Study ethically. Only test systems you own or have written permission to test.
 """

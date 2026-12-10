@@ -728,3 +728,9 @@
     max-height: 58vh;
   }
 }
+
+/* module content-status dot */
+.nav-module__dot{
+  width:7px;height:7px;border-radius:50%;background:var(--signal);margin-left:auto;flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(158,90,54,.12);
+}
