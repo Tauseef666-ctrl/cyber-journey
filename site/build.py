@@ -522,6 +522,7 @@ def footer_html() -> str:
       <a href="lab-01.html">Lab 01</a>
       <a href="capstone.html">MiniSOC</a>
       <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">Source repo</a>
+      <a href="https://github.com/Tauseef666-ctrl/cybersec-hub" target="_blank" rel="noopener noreferrer">CyberSec Hub</a>
     </div>
   </div>
   <div class="footer__bottom">

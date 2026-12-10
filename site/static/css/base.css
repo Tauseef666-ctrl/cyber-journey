@@ -263,14 +263,21 @@ ol {
 }
 
 .btn--solid {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--paper-raised);
+  background: #12382c;
+  border-color: #12382c;
+  color: #f8f4ea;
+  box-shadow: 0 2px 0 rgba(13,43,35,.18);
 }
 
 .btn--solid:hover {
-  background: var(--forest-3);
-  border-color: var(--forest-3);
+  background: #1a4a3a;
+  border-color: #1a4a3a;
+  color: #fffaf0;
+}
+
+.btn--solid .icon {
+  width: 1em;
+  height: 1em;
 }
 
 .btn--ghost {
@@ -282,6 +289,29 @@ ol {
 .btn--ghost:hover {
   border-color: var(--ink);
   background: var(--paper-raised);
+}
+
+html[data-theme='night'] .btn--solid {
+  background: #d97a52;
+  border-color: #d97a52;
+  color: #141a16;
+  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+
+html[data-theme='night'] .btn--solid:hover {
+  background: #e8936c;
+  border-color: #e8936c;
+  color: #111814;
+}
+
+html[data-theme='night'] .btn--ghost {
+  border-color: rgba(234,226,210,.35);
+  color: var(--ink);
+}
+
+html[data-theme='night'] .btn--ghost:hover {
+  background: rgba(234,226,210,.06);
+  border-color: rgba(234,226,210,.7);
 }
 
 .btn--paper {

@@ -250,14 +250,14 @@
     if (next) {
       var mod = (progressData.modules || []).find(function (m) { return m.slug === next.module; });
       var lesson = lessonByModule[next.module];
-      if (lesson && next.n === mod.start) {
+      if (lesson && mod && next.n === mod.start) {
         resume.href = lesson.href;
         resumeLabel.textContent = lesson.label;
         if (hint) hint.textContent = 'Next up: Day ' + String(next.n).padStart(2, '0') + ' · ' + next.label;
-      } else if (lesson) {
+      } else if (lesson && mod) {
         resume.href = next.module + '.html';
         resumeLabel.textContent = 'Day ' + String(next.n).padStart(2, '0') + ' · ' + next.label;
-        if (hint) hint.textContent = 'Resume Module ' + String(mod.n).padStart(2, '0') + (mod ? ' — ' + mod.title : '') + '. Lesson/lab available.';
+        if (hint) hint.textContent = 'Resume Module ' + String(mod.n).padStart(2, '0') + ' — ' + mod.title + '. Lesson/lab available.';
       } else {
         resume.href = next.module ? (next.module + '.html') : 'progress.html';
         resumeLabel.textContent = 'Day ' + String(next.n).padStart(2, '0') + ' · ' + next.label;
