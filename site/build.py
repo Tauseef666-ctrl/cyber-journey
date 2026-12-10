@@ -267,10 +267,22 @@ def map_link(href: str) -> str:
         "journey/README.md": "start-here.html",
         "journey/SYLLABUS.md": "syllabus.html",
         "journey/PROGRESS.md": "progress.html",
+        "journey/glossary.md": "glossary.html",
         "journey/lessons/01-network-foundations.md": "lesson-01.html",
+        "journey/lessons/02-security-fundamentals.md": "lesson-02.html",
         "journey/labs/lab-01-network-basics.md": "lab-01.html",
+        "journey/labs/lab-02-threat-model.md": "lab-02.html",
         "journey/labs/lab01_probe.py": "files/lab01_probe.py",
         "journey/capstone/DESIGN.md": "capstone.html",
+        "journey/notes/README.md": "notes.html",
+        "journey/notes/daily-log.md": "notes-daily-log.html",
+        "journey/notes/weekly-review.md": "notes-weekly-review.html",
+        "journey/notes/lab-writeup.md": "notes-lab-writeup.html",
+        "journey/cheatsheets/README.md": "cheatsheets.html",
+        "journey/cheatsheets/networking.md": "cheatsheet-networking.html",
+        "journey/cheatsheets/linux.md": "cheatsheet-linux.html",
+        "journey/cheatsheets/git.md": "cheatsheet-git.html",
+        "journey/cheatsheets/wireshark.md": "cheatsheet-wireshark.html",
     }
     if clean in exact:
         return exact[clean]
@@ -279,8 +291,18 @@ def map_link(href: str) -> str:
         "README.md": "start-here.html",
         "SYLLABUS.md": "syllabus.html",
         "PROGRESS.md": "progress.html",
+        "glossary.md": "glossary.html",
         "01-network-foundations.md": "lesson-01.html",
+        "02-security-fundamentals.md": "lesson-02.html",
         "lab-01-network-basics.md": "lab-01.html",
+        "lab-02-threat-model.md": "lab-02.html",
+        "daily-log.md": "notes-daily-log.html",
+        "weekly-review.md": "notes-weekly-review.html",
+        "lab-writeup.md": "notes-lab-writeup.html",
+        "networking.md": "cheatsheet-networking.html",
+        "linux.md": "cheatsheet-linux.html",
+        "git.md": "cheatsheet-git.html",
+        "wireshark.md": "cheatsheet-wireshark.html",
         "DESIGN.md": "capstone.html",
         "learn.md": "resources.html",
     }
@@ -410,16 +432,21 @@ def sidebar_html(active: str) -> str:
       <p class="nav-label">Field work</p>
       {nav_link("lesson-01", "Lesson 01", active)}
       {nav_link("lab-01", "Lab 01", active)}
+      {nav_link("lesson-02", "Lesson 02", active)}
+      {nav_link("lab-02", "Lab 02", active)}
       {nav_link("capstone", "Capstone: MiniSOC", active)}
     </div>
 
     <div class="nav-group">
       <p class="nav-label">Track</p>
       {nav_link("progress", "Progress", active)}
+      {nav_link("notes", "Notes templates", active)}
     </div>
 
     <div class="nav-group">
       <p class="nav-label">Reference</p>
+      {nav_link("cheatsheets", "Cheatsheets", active)}
+      {nav_link("glossary", "Glossary", active)}
       {nav_link("resources", "Resources", active)}
     </div>
   </nav>
@@ -1232,18 +1259,23 @@ def build_module_page(module: Module) -> str:
         for title, url, kind in artifacts
     )
 
-    if module.n == 1:
+    fieldwork_items = {
+        1: ("How networks actually work", "60–90 min read", "Map your own network", "45–60 min · this machine only"),
+        2: ("Security fundamentals", "60–90 min read", "Build a tiny threat model", "45–75 min · your own system"),
+    }
+    if module.n in fieldwork_items:
+        lesson_title, lesson_meta, lab_title, lab_meta = fieldwork_items[module.n]
         fieldwork = f"""
 <div class="rail-fieldwork">
-  <a class="rail-fieldwork__item" href="lesson-01.html">
+  <a class="rail-fieldwork__item" href="lesson-{module.n:02d}.html">
     <span class="label">Field note</span>
-    <strong>How networks actually work</strong>
-    <small>60–90 min read</small>
+    <strong>{esc(lesson_title)}</strong>
+    <small>{esc(lesson_meta)}</small>
   </a>
-  <a class="rail-fieldwork__item" href="lab-01.html">
-    <span class="label">Lab 01</span>
-    <strong>Map your own network</strong>
-    <small>45–60 min · this machine only</small>
+  <a class="rail-fieldwork__item" href="lab-{module.n:02d}.html">
+    <span class="label">Lab {module.n:02d}</span>
+    <strong>{esc(lab_title)}</strong>
+    <small>{esc(lab_meta)}</small>
   </a>
 </div>"""
     else:
@@ -1435,13 +1467,79 @@ def build_lab_01() -> str:
     )
 
 
+def build_lesson_02() -> str:
+    body_md = (JOURNEY / "lessons/02-security-fundamentals.md").read_text(encoding="utf-8")
+    body_md = strip_first_h1(body_md)
+    extra = """
+<section class="fieldwork-pair">
+  <a class="fieldwork-card fieldwork-card--signal" href="lab-02.html">
+    <span class="label">Now do it</span>
+    <h2>Lab 02 — Build a tiny threat model</h2>
+    <p>Model your own system: assets, entry points, threats, controls, gaps, and the detections MiniSOC needs.</p>
+    <span class="text-link">Open the lab <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+  </a>
+  <a class="fieldwork-card" href="module-02-security.html">
+    <span class="label">Module 02</span>
+    <h2>Security+, days 08–14</h2>
+    <p>The full module brief and daily steps for CIA, AAA, risk, and controls.</p>
+    <span class="text-link">Open Module 02 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+  </a>
+</section>
+"""
+    return render_doc_page(
+        slug="lesson-02",
+        title="Security fundamentals: think like a defender",
+        group="Module 02 · Field note",
+        section_label="Lesson 02",
+        source_rel="journey/lessons/02-security-fundamentals.md",
+        body_md=body_md,
+        description="A practical mental model for security: CIA, AAA, threats, vulnerabilities, risk, controls, and a tiny threat model for your lab.",
+        meta=["60–90 minutes", "Module 02", "Threat model"],
+        extra_html=extra,
+        page_class="page-doc page-lesson",
+    )
+
+
+def build_lab_02() -> str:
+    body_md = (JOURNEY / "labs/lab-02-threat-model.md").read_text(encoding="utf-8")
+    body_md = strip_first_h1(body_md)
+    extra = """
+<section class="fieldwork-pair">
+  <a class="fieldwork-card" href="lesson-02.html">
+    <span class="label">Background</span>
+    <h2>Lesson 02 — The mental model</h2>
+    <p>The CIA/AAA/risk lens behind this lab and how it feeds MiniSOC detections.</p>
+    <span class="text-link">Open the field note <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+  </a>
+  <a class="fieldwork-card" href="notes-lab-writeup.html">
+    <span class="label">Template</span>
+    <h2>Lab writeup template</h2>
+    <p>Use this structure to capture evidence and conclusions without storing sensitive data.</p>
+    <span class="text-link">Open template <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+  </a>
+</section>
+"""
+    return render_doc_page(
+        slug="lab-02",
+        title="Build a tiny threat model",
+        group="Module 02 · Lab",
+        section_label="Lab 02",
+        source_rel="journey/labs/lab-02-threat-model.md",
+        body_md=body_md,
+        description="Create MiniSOC threat model v1 for your own system: assets, entry points, risks, controls, gaps, and detections.",
+        meta=["45–75 minutes", "Your own system", "Threat model artifact"],
+        extra_html=extra,
+        page_class="page-doc page-lab",
+    )
+
+
 def build_capstone_page() -> str:
     body_md = (JOURNEY / "capstone/DESIGN.md").read_text(encoding="utf-8")
     body_md = strip_first_h1(body_md)
     extra = """
 <section class="fieldwork-pair">
   <a class="fieldwork-card fieldwork-card--signal" href="progress.html">
-    <span class="label">Build in public, track in private</span>
+    <span class="label">Track the build</span>
     <h2>Ten capstone milestones</h2>
     <p>M0 through M9, from the approved threat model to the final incident report. Tick them off as they land.</p>
     <span class="text-link">Open the milestones <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
@@ -1466,6 +1564,88 @@ def build_capstone_page() -> str:
         extra_html=extra,
         page_class="page-doc page-capstone",
     )
+
+
+def build_notes_page() -> str:
+    body_md = (JOURNEY / "notes/README.md").read_text(encoding="utf-8")
+    body_md = strip_first_h1(body_md)
+    extra = """
+<section class="fieldwork-pair">
+  <a class="fieldwork-card" href="notes-daily-log.html"><span class="label">Template</span><h2>Daily log</h2><p>Capture what you studied, commands you ran, and what to do next.</p><span class="text-link">Open template <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+  <a class="fieldwork-card" href="notes-lab-writeup.html"><span class="label">Template</span><h2>Lab writeup</h2><p>Document evidence, analysis, and remediation for every lab.</p><span class="text-link">Open template <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+</section>
+"""
+    return render_doc_page(
+        slug="notes", title="Notes templates", group="Track", section_label="Notes",
+        source_rel="journey/notes/README.md", body_md=body_md,
+        description="Templates for daily logs, weekly reviews, and lab writeups — evidence you can learn from.",
+        meta=["Daily log", "Weekly review", "Lab writeup"], extra_html=extra,
+        page_class="page-doc")
+
+
+def build_notes_daily_log() -> str:
+    return render_doc_page(
+        slug="notes-daily-log", title="Daily log template", group="Track", section_label="Daily log",
+        source_rel="journey/notes/daily-log.md",
+        body_md=strip_first_h1((JOURNEY / "notes/daily-log.md").read_text(encoding="utf-8")),
+        description="A short daily log for study sessions: what you learned, what you ran, and what comes next.",
+        meta=["Template", "Copy into your notes"], page_class="page-doc")
+
+
+def build_notes_weekly_review() -> str:
+    return render_doc_page(
+        slug="notes-weekly-review", title="Weekly review template", group="Track", section_label="Weekly review",
+        source_rel="journey/notes/weekly-review.md",
+        body_md=strip_first_h1((JOURNEY / "notes/weekly-review.md").read_text(encoding="utf-8")),
+        description="A weekly review to lock in progress, spot gaps, and plan the next week.",
+        meta=["Template", "Weekly reflection"], page_class="page-doc")
+
+
+def build_notes_lab_writeup() -> str:
+    return render_doc_page(
+        slug="notes-lab-writeup", title="Lab writeup template", group="Track", section_label="Lab writeup",
+        source_rel="journey/notes/lab-writeup.md",
+        body_md=strip_first_h1((JOURNEY / "notes/lab-writeup.md").read_text(encoding="utf-8")),
+        description="A lab writeup template for evidence, analysis, and lessons learned.",
+        meta=["Template", "Evidence"], page_class="page-doc")
+
+
+def build_cheatsheets_page() -> str:
+    body_md = (JOURNEY / "cheatsheets/README.md").read_text(encoding="utf-8")
+    body_md = strip_first_h1(body_md)
+    extra = """
+<section class="fieldwork-pair">
+  <a class="fieldwork-card" href="cheatsheet-networking.html"><span class="label">Cheatsheet</span><h2>Networking</h2><p>Ports, DNS, TCP flags, and common commands.</p><span class="text-link">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+  <a class="fieldwork-card" href="cheatsheet-linux.html"><span class="label">Cheatsheet</span><h2>Linux</h2><p>Files, permissions, processes, logs, and safety.</p><span class="text-link">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+</section>
+<section class="fieldwork-pair">
+  <a class="fieldwork-card" href="cheatsheet-git.html"><span class="label">Cheatsheet</span><h2>Git</h2><p>Daily flow, inspection, branches, and safety.</p><span class="text-link">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+  <a class="fieldwork-card" href="cheatsheet-wireshark.html"><span class="label">Cheatsheet</span><h2>Wireshark &amp; tcpdump</h2><p>Capture filters, display filters, and what to look for.</p><span class="text-link">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+</section>
+"""
+    return render_doc_page(
+        slug="cheatsheets", title="Cheatsheets", group="Reference", section_label="Cheatsheets",
+        source_rel="journey/cheatsheets/README.md", body_md=body_md,
+        description="Quick reference sheets for networking, Linux, Git, and packet analysis.",
+        meta=["Networking", "Linux", "Git", "Wireshark"], extra_html=extra,
+        page_class="page-doc")
+
+
+def build_cheatsheet(name: str, slug: str, title: str, description: str, meta: list[str]) -> str:
+    return render_doc_page(
+        slug=slug, title=title, group="Reference", section_label=title,
+        source_rel=f"journey/cheatsheets/{name}.md",
+        body_md=strip_first_h1((JOURNEY / "cheatsheets" / f"{name}.md").read_text(encoding="utf-8")),
+        description=description, meta=meta, page_class="page-doc")
+
+
+def build_glossary_page() -> str:
+    return render_doc_page(
+        slug="glossary", title="Glossary", group="Reference", section_label="Glossary",
+        source_rel="journey/glossary.md",
+        body_md=strip_first_h1((JOURNEY / "glossary.md").read_text(encoding="utf-8")),
+        description="Plain-language definitions for the key terms used across Cyber Journey.",
+        meta=["A–Z", "Core terms"], page_class="page-doc")
 
 
 def write_progress_data() -> None:
@@ -1547,6 +1727,9 @@ def main() -> None:
             {"slug": "modules", "nav_title": "All modules"},
             {"slug": "capstone", "nav_title": "MiniSOC capstone"},
             {"slug": "progress", "nav_title": "Progress tracker"},
+            {"slug": "notes", "nav_title": "Notes"},
+            {"slug": "cheatsheets", "nav_title": "Cheatsheets"},
+            {"slug": "glossary", "nav_title": "Glossary"},
             {"slug": "resources", "nav_title": "Resources"},
         ]
     )
@@ -1564,7 +1747,19 @@ def main() -> None:
     pages["start-here"] = build_start_here()
     pages["lesson-01"] = build_lesson_01()
     pages["lab-01"] = build_lab_01()
+    pages["lesson-02"] = build_lesson_02()
+    pages["lab-02"] = build_lab_02()
     pages["capstone"] = build_capstone_page()
+    pages["notes"] = build_notes_page()
+    pages["notes-daily-log"] = build_notes_daily_log()
+    pages["notes-weekly-review"] = build_notes_weekly_review()
+    pages["notes-lab-writeup"] = build_notes_lab_writeup()
+    pages["cheatsheets"] = build_cheatsheets_page()
+    pages["cheatsheet-networking"] = build_cheatsheet("networking","cheatsheet-networking","Networking cheatsheet","Ports, protocols, DNS, TCP flags, and the core networking commands.",["Ports","DNS","TCP/UDP"])
+    pages["cheatsheet-linux"] = build_cheatsheet("linux","cheatsheet-linux","Linux cheatsheet","Essential Linux commands for files, permissions, processes, logs, and networking.",["Files","Permissions","Processes"])
+    pages["cheatsheet-git"] = build_cheatsheet("git","cheatsheet-git","Git cheatsheet","Daily Git workflow, inspection, branching, and safety rules.",["Workflow","Branches","Safety"])
+    pages["cheatsheet-wireshark"] = build_cheatsheet("wireshark","cheatsheet-wireshark","Wireshark & tcpdump cheatsheet","Capture and display filters, plus what to look for in packet captures.",["tcpdump","Wireshark","Filters"])
+    pages["glossary"] = build_glossary_page()
     pages["resources"] = build_resources()
 
     for slug, markup in pages.items():
